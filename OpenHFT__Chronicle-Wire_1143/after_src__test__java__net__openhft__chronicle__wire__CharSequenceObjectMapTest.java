@@ -1,0 +1,43 @@
+/*
+ * Copyright 2016-2022 chronicle.software
+ *
+ *       https://chronicle.software
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *       http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package net.openhft.chronicle.wire;
+
+import org.junit.Test;
+
+import static org.junit.Assert.assertEquals;
+
+public class CharSequenceObjectMapTest extends WireTestCommon {
+
+    // Test the put operation of the CharSequenceObjectMap
+    @Test
+    public void put() {
+        // Initialize a new CharSequenceObjectMap with a capacity of 10
+        CharSequenceObjectMap<String> map = new CharSequenceObjectMap<>(10);
+
+        // Add key-value pairs to the map for values from 10 to 19
+        for (int i = 10; i < 20; i++) {
+            map.put("" + i, "" + i);
+        }
+
+        // Verify that the added key-value pairs can be successfully retrieved from the map
+        for (int i = 10; i < 20; i++) {
+            assertEquals("" + i, map.get("" + i));
+        }
+    }
+}
